@@ -201,6 +201,160 @@ nav.toc details{border:0;padding:0}
 <li><strong>后半段（W4–W10）：图论与数据结构。</strong> 依次讲最短路、并查集、最小生成树、线段树、最小树形图、Tarjan 求桥、二分图匹配。</li>
 </ol>
 <p>贯穿整门课的方法是<strong>建模转化</strong>：把原问题改写成一个已知的标准问题。例如数独可以转成精确覆盖，打井引水可以转成最小树形图，车的放置可以转成二分图匹配，子树操作可以转成区间操作，加边消桥可以转成求树的直径。</p>
+<h3 id="14-先修知识">1.4 先修知识</h3>
+<p>这门课的起点不低：W1 一开始就是 DP 和回溯，W3 就讲到舞蹈链。笔记默认学生已经会编程，也会基本的数据结构。下表按笔记里<strong>实际用到</strong>的内容整理，「出处」一列说明它在哪里出现。</p>
+<div class="scroll tbl" role="region" tabindex="0" aria-label="表格（可横向滚动）"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>需要掌握的内容</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Python 编程</td>
+<td>递归函数、递归出口、回溯时恢复现场</td>
+<td>几乎所有 DFS（W1、W2、W9、W10）</td>
+</tr>
+<tr>
+<td>Python 编程</td>
+<td>嵌套函数，<code>nonlocal</code>，或用 <code>count = [0]</code> 修改外层变量</td>
+<td>W1 棋盘、W2 哈密顿回路</td>
+</tr>
+<tr>
+<td>Python 编程</td>
+<td><code>list</code> / <code>dict</code> / <code>set</code>，字符串拼接与切片</td>
+<td>8 数码把状态存成字符串，用字典判重（W2）</td>
+</tr>
+<tr>
+<td>Python 编程</td>
+<td><code>collections.deque</code>、<code>heapq</code></td>
+<td>BFS（W2）、Dijkstra（W4）</td>
+</tr>
+<tr>
+<td>Python 编程</td>
+<td>类，以及用数组模拟指针</td>
+<td>舞蹈链、线段树（W3、W7）</td>
+</tr>
+<tr>
+<td>Python 编程</td>
+<td>海象运算符 <code>:=</code>、<code>sys.stdin</code> 读入、<code>sys.setrecursionlimit</code></td>
+<td>W2 输入处理；n 到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">2\times10^5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span> 时递归会爆栈（W9）</td>
+</tr>
+<tr>
+<td>复杂度分析</td>
+<td>big-O 估算；根据数据范围反推算法</td>
+<td>每道题都标了复杂度，例如 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">n\le8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span> 可以指数级，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n\le100</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span> 可以 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>4</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^4)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><msup><mn>0</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">10^6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span> 量级必须用堆优化的 Dijkstra（W4）</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td>栈、队列</td>
+<td>DFS 和 BFS 的本质；村庄恢复用栈（W7）</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td><strong>双向链表</strong>：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> 删除与恢复</td>
+<td>舞蹈链就是十字交叉的双向循环链表（W3）</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td>堆 / 优先队列</td>
+<td>Dijkstra、Prim（W4、W6）</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td>哈希表</td>
+<td>状态判重（W2）</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td>用数组存二叉树（下标 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">2i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord">2</span><span class="mord mathnormal">i</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2i+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>）</td>
+<td>线段树（W7）</td>
+</tr>
+<tr>
+<td>图与树</td>
+<td>有向图、无向图、带权图；邻接表、邻接矩阵、边表</td>
+<td>从 W4 起默认掌握</td>
+</tr>
+<tr>
+<td>图与树</td>
+<td>一条无向边拆成两条半边，用 <code>e^1</code> 找反向边</td>
+<td>W9</td>
+</tr>
+<tr>
+<td>图与树</td>
+<td>路径、环、连通分量；根、父结点、深度、子树、叶子</td>
+<td>W5–W10</td>
+</tr>
+<tr>
+<td>图与树</td>
+<td>DFS 和 BFS 遍历本身</td>
+<td>W1–W2 是用它们解题，并没有从零讲遍历</td>
+</tr>
+<tr>
+<td>离散数学</td>
+<td>集合与划分、等价关系、反证法、交换论证</td>
+<td>精确覆盖（W3）；并查集（W5）；次小 MST 的证明（W6）</td>
+</tr>
+<tr>
+<td>组合计数</td>
+<td>排列数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mi>n</mi></msup><msub><mi>P</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">{}^nP_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord"></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、子集数 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>N</mi></msup></mrow><annotation encoding="application/x-tex">2^N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8413em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span></span></span></span></span></span></span>、加法原理与乘法原理</td>
+<td>W1、W3、W5 背包计数</td>
+</tr>
+<tr>
+<td>代数</td>
+<td>结合律、分配律、函数复合、<strong>二项式定理</strong></td>
+<td>线段树的适用条件与仿射懒标记（W7）</td>
+</tr>
+<tr>
+<td>数论</td>
+<td><strong>取模运算</strong>、奇偶性</td>
+<td>取模 10007（W7）、对 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> 取模（W8）；8 数码是否有解（W2）</td>
+</tr>
+<tr>
+<td>几何与距离</td>
+<td>欧氏距离（二维、三维）、曼哈顿距离、汉明距离、三角不等式</td>
+<td>W6 卡车历史和空间站、W8</td>
+</tr>
+<tr>
+<td>对数与二进制</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\log</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span></span></span></span>、2 的幂、异或与移位</td>
+<td>线段树层数、倍增 LCA（W6）、<code>e^1</code>（W9）</td>
+</tr>
+<tr>
+<td>线性代数（可晚学）</td>
+<td>行列式、高斯消元</td>
+<td>只有 W8 的「MST 计数」需要（矩阵树定理）</td>
+</tr>
+</tbody></table></div>
+<blockquote class="note">
+<p>补充知识：以下内容<strong>课堂笔记没有讲</strong>，但课程直接用到了，需要提前掌握。</p>
+<ul>
+<li><strong>排序</strong>：Kruskal 要先对边排序（W6）；离散化要先排序再去重（W7 贴海报）。</li>
+<li><strong>二分查找</strong>：离散化后查坐标的位置（Python 的 <code>bisect</code>）；线段树上二分（W7 插花）也是同一种思想。</li>
+<li><strong>基础 DP</strong>：笔记只简单写了找零 DP 和 0/1 背包的状态转移（W1、W5），默认你已经理解「状态」「转移」「初始值」是什么。</li>
+</ul>
+</blockquote>
+<p><strong>建议的学习顺序</strong>（数学部分可以边学边补：取模和二项式定理在学 W7 前补上，行列式在学 W8 的计数题时再学）：</p>
+<figure class="diagram" id="diagram-2"><div class="dg" role="img" aria-label="图示 2"></div><pre class="mermaid-src" hidden>flowchart LR
+    P[&quot;Python 基础&lt;br/&gt;与递归&quot;] --&gt; C[&quot;复杂度分析&lt;br/&gt;排序、二分查找&quot;]
+    C --&gt; DS[&quot;栈、队列、链表&lt;br/&gt;堆、哈希表&quot;]
+    DS --&gt; G[&quot;图的存储&lt;br/&gt;DFS/BFS 遍历&lt;br/&gt;树的基本概念&quot;]
+    G --&gt; DP[&quot;基础 DP&lt;br/&gt;背包、硬币问题&quot;]
+    DP --&gt; W1[&quot;开始学课程 W1&quot;]</pre><details><summary>图示的文字版本</summary><pre><code>flowchart LR
+    P[&quot;Python 基础&lt;br/&gt;与递归&quot;] --&gt; C[&quot;复杂度分析&lt;br/&gt;排序、二分查找&quot;]
+    C --&gt; DS[&quot;栈、队列、链表&lt;br/&gt;堆、哈希表&quot;]
+    DS --&gt; G[&quot;图的存储&lt;br/&gt;DFS/BFS 遍历&lt;br/&gt;树的基本概念&quot;]
+    G --&gt; DP[&quot;基础 DP&lt;br/&gt;背包、硬币问题&quot;]
+    DP --&gt; W1[&quot;开始学课程 W1&quot;]</code></pre></details></figure>
+<p><strong>自测清单。</strong> 下面几件事如果都能不查资料写出来，基础就够跟上这门课了：</p>
+<ul>
+<li>用 BFS 求网格迷宫中的最短步数。</li>
+<li>用 <code>heapq</code> 维护一个最小值队列。</li>
+<li>手写一个双向链表的删除和插入。</li>
+<li>用 DFS 判断一个图是否连通。</li>
+<li>写出 0/1 背包的状态转移方程。</li>
+</ul>
 <h2 id="2-搜索与回溯dfs--bfs--状态空间">2. 搜索与回溯：DFS / BFS / 状态空间</h2>
 <h3 id="21-深度优先搜索与回溯dfs--backtracking">2.1 深度优先搜索与回溯（DFS / Backtracking）</h3>
 <p><strong>1. 基本概念。</strong> 回溯是用 DFS 系统地枚举所有可能的决策序列：做出一个选择，递归下去，返回时撤销这个选择（恢复现场），再尝试下一个选择。</p>
@@ -391,7 +545,7 @@ for s in sys.stdin:                                    # 原笔记写作 while (
 <h3 id="32-舞蹈链dancing-links-dlxw3-p2p4">3.2 舞蹈链（Dancing Links, DLX）【W3 p2–p4】</h3>
 <p><strong>1. 背景。</strong> 由 Donald E. Knuth 提出。笔记中顺带介绍了 Knuth 的其他贡献：设计了 TeX，推广了 big-O 记号。</p>
 <p><strong>2. 数据结构：十字交叉的双向循环链表。</strong> 矩阵中的每个 1 是一个结点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span>，有四个指针：</p>
-<figure class="diagram" id="diagram-2"><div class="dg" role="img" aria-label="图示 2"></div><pre class="mermaid-src" hidden>flowchart TB
+<figure class="diagram" id="diagram-3"><div class="dg" role="img" aria-label="图示 3"></div><pre class="mermaid-src" hidden>flowchart TB
     U[&quot;U(i) 上&quot;] &lt;--&gt; I((&quot;i&quot;))
     I &lt;--&gt; D[&quot;D(i) 下&quot;]
     L[&quot;L(i) 左&quot;] &lt;--&gt; I
@@ -435,7 +589,7 @@ for s in sys.stdin:                                    # 原笔记写作 while (
 </tr>
 </tbody></table></div>
 <p><strong>4. DANCE 过程【W3 p4】</strong></p>
-<figure class="diagram" id="diagram-3"><div class="dg" role="img" aria-label="图示 3"></div><pre class="mermaid-src" hidden>flowchart TD
+<figure class="diagram" id="diagram-4"><div class="dg" role="img" aria-label="图示 4"></div><pre class="mermaid-src" hidden>flowchart TD
     S[&quot;DANCE()&quot;] --&gt; A{&quot;头结点 0 右边&lt;br/&gt;还有列吗？&quot;}
     A -- &quot;没有&quot; --&gt; OK[&quot;找到解，返回&quot;]
     A -- &quot;有&quot; --&gt; B[&quot;选 1 最少的列 c，REMOVE(c)&quot;]
@@ -920,7 +1074,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <h3 id="76-最小树形图minimum-arborescencew8-p1p4">7.6 最小树形图（Minimum Arborescence）【W8 p1–p4】</h3>
 <p><strong>1. 定义。</strong> 有向图中的「生成树」叫做 <strong>spanning arborescence</strong>：一棵有向的有根树，所有边都从根指向外。最小树形图（MSA）就是边权和最小的 arborescence。</p>
 <p><strong>2. 朱刘算法（Chu–Liu / Edmonds）</strong>，笔记标注复杂度 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>m</mi><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(mn)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal">mn</span><span class="mclose">)</span></span></span></span>，用于 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n\le100</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span>、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≤</mo><mn>1</mn><msup><mn>0</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">m\le10^4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span></span></span></span>、根为 1 的情形：</p>
-<figure class="diagram" id="diagram-4"><div class="dg" role="img" aria-label="图示 4"></div><pre class="mermaid-src" hidden>flowchart TD
+<figure class="diagram" id="diagram-5"><div class="dg" role="img" aria-label="图示 5"></div><pre class="mermaid-src" hidden>flowchart TD
     A[&quot;① 每个 v ≠ root 选最便宜的入边 x_v → v&quot;] --&gt; N{&quot;有点没有入边？&quot;}
     N -- &quot;是&quot; --&gt; X[&quot;无解&quot;]
     N -- &quot;否&quot; --&gt; B{&quot;② 这些边构成环吗？&quot;}
@@ -1328,7 +1482,7 @@ b, diameter = farthest(adj, a)</code></pre></div>
 </blockquote>
 <h3 id="103-kuhn-算法匈牙利算法w10-p2">10.3 Kuhn 算法（匈牙利算法）【W10 p2】</h3>
 <p><strong>流程（笔记流程图）：</strong></p>
-<figure class="diagram" id="diagram-5"><div class="dg" role="img" aria-label="图示 5"></div><pre class="mermaid-src" hidden>flowchart TD
+<figure class="diagram" id="diagram-6"><div class="dg" role="img" aria-label="图示 6"></div><pre class="mermaid-src" hidden>flowchart TD
     A[&quot;初始化：匹配为空&quot;] --&gt; B{&quot;左侧还有没检查过的&lt;br/&gt;未匹配顶点吗？&quot;}
     B -- &quot;没有&quot; --&gt; E[&quot;结束&quot;]
     B -- &quot;有&quot; --&gt; C[&quot;从它出发 DFS 找增广路&quot;]
@@ -1373,7 +1527,7 @@ b, diameter = farthest(adj, a)</code></pre></div>
 <p><strong>复杂度（笔记）：</strong> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><mi>O</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>⋅</mo><msup><mi>n</mi><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>4</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(VE)=O\big((n^2+n^2)\cdot n^2\big)=O(n^4)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mord"><span class="delimsizing size1">(</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord"><span class="delimsizing size1">)</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>。</p>
 <h2 id="11-知识点之间的联系">11. 知识点之间的联系</h2>
 <h3 id="111-依赖关系图">11.1 依赖关系图</h3>
-<figure class="diagram" id="diagram-6"><div class="dg" role="img" aria-label="图示 6"></div><pre class="mermaid-src" hidden>flowchart TD
+<figure class="diagram" id="diagram-7"><div class="dg" role="img" aria-label="图示 7"></div><pre class="mermaid-src" hidden>flowchart TD
     DFS[&quot;DFS&quot;] --&gt; BT[&quot;回溯&lt;br/&gt;(W1 棋盘, W2 哈密顿回路)&quot;]
     BT --&gt; DLX[&quot;Dancing Links = 回溯 + 十字链表&lt;br/&gt;(W3-W4)&quot;]
     DFS --&gt; ORD[&quot;DFS 序：子树变区间&lt;br/&gt;(W7)&quot;]
